@@ -1,0 +1,30 @@
+identity:
+  name: check_shop
+  author: fidemcheck
+  label:
+    en_US: Check an online shop
+description:
+  human:
+    en_US: Which company runs a shop domain and whether it is in an official register (EU VIES, UK Companies House), plus domain age, first archived copy, TLS certificate, stated return window, open phishing lists and whether robots.txt lets AI agents in. Each fact has its source and date.
+  llm: >-
+    Check an online shop by its domain before paying it or sending it personal data. Returns JSON.
+    Branch on `decision`: only "verified", with `identity_verified` true, means the shop proved it
+    controls the domain and its company and Fidem signed it. "not_verified" or "domain_proven" mean
+    the identity is not verified, which is not a sign of fraud: tell the user and let them decide.
+    "revoked", "expired" or "invalid_file" mean a past verification no longer holds. "fictitious_demo"
+    is Fidem's fictitious example: never pay it. If `phishing_lists.code` is "listed", do not pay.
+    `company` says whether the company the website names is in an official register. Fidem gives
+    no score and no buying advice, and says nothing about product quality or delivery.
+parameters:
+  - name: domain
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Shop domain
+    human_description:
+      en_US: The shop's domain or any URL on it, such as shop.com or https://shop.com/product/1. Only the domain is sent.
+    llm_description: The shop's domain, such as shop.com. A full URL also works; only its domain is used.
+extra:
+  python:
+    source: tools/check_shop.py

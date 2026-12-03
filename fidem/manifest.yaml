@@ -1,0 +1,37 @@
+version: 0.0.1
+type: plugin
+author: fidemcheck
+name: fidem
+label:
+  en_US: Fidem shop check
+description:
+  en_US: Before an agent pays an online shop, check which company runs it, against official registers, with sources and dates.
+icon: icon.png
+created_at: "2026-12-03T00:00:00Z"
+resource:
+  memory: 134217728
+  permission: {}
+plugins:
+  tools:
+    - provider/fidem.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.14.0
+privacy: PRIVACY.md
+repo: https://github.com/fidemcheck/fidem-dify-plugin
+contact: hola@fidemcheck.com
+network:
+  domains:
+    - fidemcheck.com
+tags:
+  - business
+  - finance
+  - utilities
+verified: false
