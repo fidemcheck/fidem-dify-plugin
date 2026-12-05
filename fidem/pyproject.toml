@@ -1,6 +1,6 @@
 [project]
 name = "fidem"
-version = "0.0.1"
+version = "0.0.2"
 description = "Before an agent pays an online shop, check which company runs it, against official registers, with sources and dates."
 requires-python = ">=3.12"
 dependencies = [
