@@ -8,7 +8,7 @@ from typing import Any, Callable, Optional
 import httpx
 
 API = "https://fidemcheck.com/api/v1/shop"
-VERSION = "0.0.1"
+VERSION = "0.0.2"
 CONNECT_TIMEOUT = 10.0
 READ_TIMEOUT = 20.0
 MAX_WAIT = 45.0

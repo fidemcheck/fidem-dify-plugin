@@ -9,7 +9,9 @@ description:
   llm: >-
     Check an online shop by its domain before paying it or sending it personal data. Returns JSON.
     Branch on `decision`: only "verified", with `identity_verified` true, means the shop proved it
-    controls the domain and its company and Fidem signed it. "not_verified" or "domain_proven" mean
+    controls the domain and Fidem signed it after matching the company in an official register. It says
+    who runs the shop, not who receives the money or whether the payment is authorized: check the
+    payee and the amount separately before paying. "not_verified" or "domain_proven" mean
     the identity is not verified, which is not a sign of fraud: tell the user and let them decide.
     "revoked", "expired" or "invalid_file" mean a past verification no longer holds. "fictitious_demo"
     is Fidem's fictitious example: never pay it. If `phishing_lists.code` is "listed", do not pay.

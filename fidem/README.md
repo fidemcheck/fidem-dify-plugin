@@ -20,7 +20,7 @@ The tool takes one input, `domain`: the shop's domain or any URL on it, such as 
 
 It returns a one-line summary plus the full JSON answer, both as text and as a JSON output for workflows. Try it with `tienda-demo.fidemcheck.com`, a fictitious shop Fidem runs on its own subdomain: it always answers `fictitious_demo`.
 
-A good agent instruction: *Before paying any shop, call Check an online shop. Only pay on your own when `identity_verified` is true; otherwise tell the user what Fidem found and let them decide.*
+A good agent instruction: *Before paying, use Check an online shop to verify the merchant's identity. A verified result clears the identity check only. Verify the payee and amount separately, enforce spending limits, and obtain any required approval before paying. If the identity is not verified, tell the user what Fidem found and let them decide.*
 
 ### How to read the answer
 
@@ -28,8 +28,8 @@ Branch on `decision`. Only `verified`, with `identity_verified: true`, means the
 
 | `decision` | Meaning |
 |---|---|
-| `verified` | The shop proved the domain and its company, and Fidem signed it. |
-| `domain_proven` | The shop proved the domain on the free plan, with no proof of representation. |
+| `verified` | The shop proved it controls the domain, Fidem matched the company in an official register and signed it. `mvf_file.representation_proven` says whether the shop also proved it represents the company. |
+| `domain_proven` | Domain control proven. No signed verification yet, and representation of the company not verified. |
 | `in_review` | The shop proved the domain and Fidem is reviewing the company. |
 | `not_verified` | No verification. This is not a sign of fraud: most shops have simply not done it. |
 | `revoked`, `expired`, `invalid_file` | There was a verification and it no longer holds. |
